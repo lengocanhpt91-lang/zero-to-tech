@@ -1,5 +1,7 @@
 # dependencies
 node_modules/
+backend/.venv/
+
 
 # next.js
 .next/
@@ -17,3 +19,7 @@ dist/
 .DS_Store
 *.log
 .env*
+
+__pycache__/
+*.py[cod]
+
