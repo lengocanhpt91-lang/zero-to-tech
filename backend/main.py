@@ -21,6 +21,7 @@ app.add_middleware(
 )
 
 
+
 init_db()                                               # ← 这一行：启动时确保表在
 
 
@@ -46,9 +47,11 @@ def get_session_id(request: Request, response: Response) -> str:
         response.set_cookie(
             "session_id", sid,
             httponly=True, samesite="lax",
+            secure=True,                          # ← 新增：只在 HTTPS 上运送
             max_age=60 * 60 * 24 * 30,            # 记 30 天
         )
     return sid
+
 
 class AnalyzeRequest(BaseModel):
     text: str
